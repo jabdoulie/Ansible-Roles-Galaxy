@@ -1,0 +1,11 @@
+---
+drupal_db_service: "{{ 'mariadb' if ansible_os_family == 'RedHat' else 'mysql' }}"
+
+drupal_db_packages:
+  - mariadb-server
+  - "{{ 'python3-PyMySQL' if ansible_os_family == 'RedHat' else 'python3-pymysql' }}"
+
+drupal_db_name: drupal
+drupal_db_user: drupal
+drupal_db_password: drupalpass
+

@@ -1,0 +1,32 @@
+---
+- name: Installer les paquets base de données (MariaDB)
+  package:
+    name: "{{ drupal_db_packages }}"
+    state: present
+  become: true
+
+- name: Activer et démarrer le service MariaDB
+  service:
+    name: "{{ drupal_db_service }}"
+    state: started
+    enabled: true
+  become: true
+  when: ansible_virtualization_type != 'docker'
+
+- name: Créer la base de données Drupal
+  community.mysql.mysql_db:
+    name: "{{ drupal_db_name }}"
+    state: present
+  become: true
+  when: ansible_virtualization_type != 'docker'
+
+- name: Créer l'utilisateur Drupal
+  community.mysql.mysql_user:
+    name: "{{ drupal_db_user }}"
+    password: "{{ drupal_db_password }}"
+    priv: "{{ drupal_db_name }}.*:ALL"
+    host: "%"
+    state: present
+  become: true
+  when: ansible_virtualization_type != 'docker'
+

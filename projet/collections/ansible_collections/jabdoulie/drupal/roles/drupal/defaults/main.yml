@@ -1,0 +1,8 @@
+---
+drupal_root_dir: /var/www/html/drupal
+
+drupal_download_url: https://ftp.drupal.org/files/projects/drupal-10.3.0.tar.gz
+
+drupal_system_user: "{{ 'apache' if ansible_os_family == 'RedHat' else 'www-data' }}"
+drupal_system_group: "{{ drupal_system_user }}"
+

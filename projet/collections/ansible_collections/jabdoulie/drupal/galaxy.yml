@@ -1,0 +1,28 @@
+namespace: jabdoulie
+name: drupal
+version: 0.1.0
+readme: README.md
+authors:
+  - Abdoulie 
+description: >
+  Collection Ansible pour le déploiement automatisé de Drupal
+  sur des hôtes Ubuntu et Rocky Linux conteneurisés.
+license:
+  - MIT
+tags:
+  - drupal
+  - cms
+  - web
+  - linux
+  - ubuntu
+  - rocky
+  - containers
+repository: https://github.com/jabdoulie/Ansible-Roles-Galaxy
+homepage: https://github.com/jabdoulie/Ansible-Roles-Galaxy
+dependencies: {}
+build_ignore:
+  - "*.retry"
+  - ".git"
+  - ".gitignore"
+  - ".idea"
+  - ".vscode"

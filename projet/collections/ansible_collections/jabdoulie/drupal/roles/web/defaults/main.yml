@@ -1,0 +1,13 @@
+---
+drupal_web_service: "{{ 'httpd' if ansible_os_family == 'RedHat' else 'apache2' }}"
+
+drupal_web_packages:
+  - "{{ 'httpd' if ansible_os_family == 'RedHat' else 'apache2' }}"
+  - php
+  - php-cli
+  - php-common
+  - php-gd
+  - php-mbstring
+  - php-xml
+  - php-mysqlnd
+

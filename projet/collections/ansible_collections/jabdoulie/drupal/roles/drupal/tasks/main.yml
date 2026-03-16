@@ -1,0 +1,48 @@
+---
+- name: Installer les dépendances de téléchargement Drupal (Ubuntu/Debian)
+  package:
+    name:
+      - curl
+      - tar
+    state: present
+  become: true
+  when: ansible_os_family == 'Debian'
+
+- name: Créer le répertoire Drupal (Ubuntu/Debian)
+  file:
+    path: "{{ drupal_root_dir }}"
+    state: directory
+    owner: "{{ drupal_system_user }}"
+    group: "{{ drupal_system_group }}"
+    mode: "0755"
+  become: true
+  when: ansible_os_family == 'Debian'
+
+- name: Télécharger Drupal (Ubuntu/Debian)
+  get_url:
+    url: "{{ drupal_download_url }}"
+    dest: "/tmp/drupal.tar.gz"
+    mode: "0644"
+  become: true
+  when: ansible_os_family == 'Debian'
+
+- name: Extraire Drupal (Ubuntu/Debian)
+  unarchive:
+    src: "/tmp/drupal.tar.gz"
+    dest: "{{ drupal_root_dir }}"
+    remote_src: true
+    extra_opts: [--strip-components=1]
+  become: true
+  when: ansible_os_family == 'Debian'
+
+- name: Régler les permissions sur le répertoire Drupal (Ubuntu/Debian)
+  file:
+    path: "{{ drupal_root_dir }}"
+    state: directory
+    recurse: true
+    owner: "{{ drupal_system_user }}"
+    group: "{{ drupal_system_group }}"
+    mode: "0755"
+  become: true
+  when: ansible_os_family == 'Debian'
+

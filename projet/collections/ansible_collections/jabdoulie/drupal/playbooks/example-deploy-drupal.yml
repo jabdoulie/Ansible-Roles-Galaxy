@@ -1,0 +1,13 @@
+---
+- name: Exemple de déploiement Drupal sur Ubuntu et Rocky
+  hosts: ubuntu,rocky
+  become: true
+
+  collections:
+    - jabdoulie.drupal
+
+  roles:
+    - role: jabdoulie.drupal.web
+    - role: jabdoulie.drupal.db
+    - role: jabdoulie.drupal.drupal
+

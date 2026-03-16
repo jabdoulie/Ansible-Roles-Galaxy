@@ -1,0 +1,15 @@
+---
+- name: Installer les paquets web (Apache + PHP)
+  package:
+    name: "{{ drupal_web_packages }}"
+    state: present
+  become: true
+
+- name: Activer et démarrer le service web (Ubuntu/Debian)
+  service:
+    name: "{{ drupal_web_service }}"
+    state: started
+    enabled: true
+  become: true
+  when: ansible_os_family == 'Debian'
+
